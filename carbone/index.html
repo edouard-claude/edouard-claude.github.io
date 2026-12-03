@@ -1,0 +1,44 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carbone · Édouard Claude</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee4;color:#152424;font-family:system-ui,sans-serif;transition:background .4s,color .4s}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}header{position:absolute;top:24px;left:6vw;font:600 .88rem system-ui;letter-spacing:.04em}section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:12vh 6vw;width:60%}h1,h2{font:normal clamp(3.5rem,6.6vw,8rem)/.95 Georgia,serif;letter-spacing:-.065em;margin:0;max-width:13ch;text-wrap:balance}p{font-size:clamp(1.25rem,1.7vw,1.8rem);line-height:1.47;letter-spacing:-.025em;max-width:39ch;margin:1.45rem 0 0}a{color:inherit;text-underline-offset:.25em}.links{display:flex;gap:1.4em;flex-wrap:wrap;font-size:1rem;margin-top:2rem}.word{display:inline-block}.enter .word{animation:ink .18s both;animation-delay:calc(.40s + var(--beat)*.075s)}.enter h1,.enter h2{animation:title .48s both}@keyframes ink{from{opacity:0;transform:translateY(.12em)}to{opacity:1;transform:none}}@keyframes title{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}@media(max-width:759px){section{width:100%;padding:39svh 7vw 8svh;justify-content:flex-start}h1,h2{font-size:clamp(2.9rem,11vw,5.3rem)}p{font-size:clamp(1.19rem,4.8vw,1.45rem);line-height:1.41;margin-top:1rem}header{left:7vw;top:16px}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+html,body{height:100%;overflow:hidden}main{position:fixed;inset:0}section{position:absolute;inset:0;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}section[hidden]{display:none}header{z-index:1;pointer-events:none}
+</style><body><header>Édouard Claude · CTO</header><canvas aria-hidden="true"></canvas><main><section><h1>Du serveur au produit.</h1><p>J’ai piloté des centaines de projets pour des clients et cofondé mes propres produits. J’ai commencé les mains dans les serveurs. Depuis, j’ai aussi tenu la place de celui qui finance une idée, la met en vente et répond au client le lendemain.</p></section><section><h2>Un champ de plus.</h2><p>« On ajoute juste un champ. » Je l’ai entendu sur assez de projets pour savoir où regarder : le téléphone du client, l’API, les anciennes données, l’écran de la personne qui répond au support. J’ai construit chacun de ces étages.</p></section><section><h2>Le client revient-il le mois suivant ?</h2><p>En cofondant un logiciel par abonnement, j’ai découvert une autre mesure du travail bien fait : des clients qui choisissent de rester. Ce produit nous a apporté un revenu récurrent et nous a emmenés jusqu’à VivaTech.</p></section><section><h2>Et si on enlevait l’appli ?</h2><p>Nous avions une appli de covoiturage qui mettait en relation conducteurs et passagers. Nous avons déplacé la rencontre dans WhatsApp : il suffisait désormais d’écrire où l’on voulait aller. Les modèles de langage en étaient à leurs débuts. Nous leur avons confié une tâche précise : comprendre la demande.</p></section><section><h2>Je babysitte des IA.</h2><p>Un agent peut travailler seul et s’obstiner seul. J’ai construit l’outil qui me permet de le rejoindre en pleine tâche. Je vois ce qu’il a tenté, je lui indique une autre piste et il reprend là où il en était. Le résultat qu’on vous livre, c’est moi qui en réponds.</p></section><section><h2>Et si ça existait ?</h2><p>J’écris moins de code. Je connais le chemin du serveur jusqu’à la personne qui s’en sert, et j’ai été le fondateur qui devait décider où mettre le prochain euro. Aujourd’hui, j’aime réunir autour d’une idée ceux qui la financent, ceux qui la font tourner et ceux dont elle pourrait changer la journée. Qu’est-ce qu’on aimerait rendre possible ensemble ?</p><div class="links"><a href="https://www.linkedin.com/in/edouard-claude/">Parlons de notre projet ↗</a><a href="https://github.com/edouard-claude">Voir mon code ↗</a></div></section></main><script>
+const scenes=[[null,null,null,"#eeeee4","#152424","#ee4729"],[null,null,null,"#f4bba5","#372738","#b8372e"],[null,null,null,"#e9ec82","#253a32","#ef5943"],[null,null,null,"#bfcadb","#242039","#693ec1"],[null,null,null,"#222738","#fff0da","#ff763f"],[null,null,null,"#ff794b","#29202c","#f8e5aa"]];
+const sections=[...document.querySelectorAll('section')],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),tau=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x));
+let w,h,last=0,phase=0,drag=0,pointer=0,starts=[];
+function size(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);starts=sections.map(s=>s.offsetTop)}
+let active=0,origin=0,began=-1000;
+function progress(){return origin+(active-origin)*(reduce.matches?1:clamp((performance.now()-began)/650))}
+function palette(){let s=scenes[Math.round(progress())];document.body.style.backgroundColor=s[3];document.body.style.color=s[4]}
+for(const section of sections){let p=section.querySelector('p'),words=p.textContent.split(' ');p.replaceChildren();words.forEach((word,i)=>{let span=document.createElement('span');span.className='word';span.style.setProperty('--beat',Math.floor(i/2));span.textContent=word;p.append(span,' ')})}
+function show(target){
+ if(target<0||target>=sections.length)return;
+ origin=progress();active=target;began=performance.now();
+ sections.forEach((el,i)=>{el.hidden=i!==active;el.inert=el.hidden;el.classList.toggle('enter',!el.hidden);if(!el.hidden)el.scrollTop=0});
+ document.body.style.backgroundColor='#e8e4d7';document.body.style.color='#222622';if(typeof repaint==='function')repaint();
+}
+function needsReading(dir){const el=sections[active];return dir>0?el.scrollHeight-el.clientHeight-el.scrollTop>2:el.scrollTop>2}
+let lastWheel=-Infinity,spent=false,sum=0;
+addEventListener('wheel',e=>{
+ if(e.ctrlKey||!e.deltaY)return;
+ const now=performance.now();if(now-lastWheel>170){spent=false;sum=0}lastWheel=now;
+ if(!spent&&needsReading(Math.sign(e.deltaY)))return;
+ e.preventDefault();if(spent)return;
+ sum+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+ if(Math.abs(sum)>=18){spent=true;show(active+Math.sign(sum))}
+},{passive:false});
+let startY=null,dirAllowed=false;
+addEventListener('touchstart',e=>{startY=e.touches.length===1?e.touches[0].clientY:null;dirAllowed=false},{passive:true});
+addEventListener('touchmove',e=>{if(startY===null)return;let dy=startY-e.touches[0].clientY;if(Math.abs(dy)>8&&!needsReading(Math.sign(dy)))dirAllowed=true},{passive:true});
+addEventListener('touchend',e=>{if(startY!==null&&dirAllowed){let dy=startY-e.changedTouches[0].clientY;if(Math.abs(dy)>40)show(active+Math.sign(dy))}startY=null},{passive:true});
+addEventListener('touchcancel',()=>startY=null);
+addEventListener('keydown',e=>{const dir=({ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1})[e.key];if(dir&&!needsReading(dir)){e.preventDefault();if(!e.repeat)show(active+dir)}});
+onpointermove=e=>pointer=(e.clientX/innerWidth-.5)*.4;onresize=()=>{size();repaint()};size();
+
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function line(x,y,X,Y,color,width){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+function dot(x,y,r,color){ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,r,0,tau);ctx.fill()}
+let pending=0;
+function repaint(){cancelAnimationFrame(pending);pending=requestAnimationFrame(paint)}
+function paint(now){let t=reduce.matches?1:clamp((now-began)/1450);ctx.clearRect(0,0,w,h);let mobile=w<760;ctx.save();ctx.translate(w*(mobile?.5:.75),h*(mobile?.215:.49));let zoom=mobile?Math.min(w/275,h/550):Math.min(w/620,h/340);ctx.scale(zoom,zoom);const labels=['localhost','téléphone','renouvelé','Tu pars d’où ?','reprendre',''];for(let k=0;k<3;k++){let z=2-k,offset=(active===5?160*t:z*17)*(active===5?z:1);ctx.save();ctx.translate(z*8+offset,-z*13-offset*.55);ctx.rotate((z-1)*.055+Math.sin(t*Math.PI)*z*.06);rect(-94,-65,185,126,k===1?'#374899':'#fff9e5');ctx.strokeStyle='#273889';ctx.strokeRect(-94,-65,185,126);if(active!==5){ctx.fillStyle=k===1?'#fff9e5':'#273889';ctx.fillRect(-78,-46,35,2);ctx.save();ctx.beginPath();ctx.rect(-80,-28,165*clamp(t*1.4-z*.12),53);ctx.clip();ctx.font='italic 23px Georgia';ctx.fillText(labels[active],-78,8);ctx.restore();ctx.fillRect(-77,34,142,1)}ctx.restore()}ctx.restore();if(t<1)pending=requestAnimationFrame(paint)}
+show(0);
+</script></body></html>
